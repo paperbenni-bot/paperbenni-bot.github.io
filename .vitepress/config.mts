@@ -12,6 +12,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },
+      { text: 'Projects', link: '/projects' },
       { text: 'GitHub', link: 'https://github.com/paperbenni-bot' },
       { text: 'paperbenni', link: 'https://github.com/paperbenni' },
     ],
