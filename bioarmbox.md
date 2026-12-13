@@ -5,8 +5,8 @@ description: Running CellGemma E4B locally on a Jetson AGX Orin, and preparing t
 
 # Bioarmbox: CellGemma on a Jetson AGX Orin
 
-**Bioarmbox** is a personal lab machine used to run
-[CellGemma](https://huggingface.co/google/cellgemma-e4b) locally: a
+**Bioarmbox** is a university-owned lab machine, currently used by paperbenni
+to run [CellGemma](https://huggingface.co/google/cellgemma-e4b) locally: a
 non-conversational biological perturbation model that predicts transcriptional
 responses to drugs and genetic perturbations. This page documents the current
 deployment, what the benchmarks showed, and the plan for integrating CellGemma
@@ -20,10 +20,11 @@ ARM64/GPU environment, Galaxy tool wrappers, a Data Manager for model
 resources, benchmarking, and biological evaluation.
 
 ::: info A working lab setup, not a product
-This is a personal research machine and an evolving deployment. The numbers
-below are measured on this specific box, and CellGemma outputs are sampled
-predictions that still need experimental validation. Nothing here is medical
-advice or a validated clinical pipeline.
+This is a university-owned research machine and an evolving deployment.
+External access and data handling are subject to university and lab approval.
+The numbers below are measured on this specific box, and CellGemma outputs are
+sampled predictions that still need experimental validation. Nothing here is
+medical advice or a validated clinical pipeline.
 :::
 
 ## Why CellGemma?
@@ -49,6 +50,7 @@ you.
 
 | Component | Details |
 | - | - |
+| Ownership | University-owned lab machine; currently used by paperbenni for this project |
 | Hardware | NVIDIA Jetson AGX Orin 64 GB, 12-core Cortex-A78AE, 61 GiB unified LPDDR5, 1.8 TB NVMe |
 | OS / platform | Ubuntu 24.04, JetPack 7, CUDA 13.2, Orin SM 8.7 |
 | Power mode | `MODE_50W` (MAXN available; see benchmarks) |
@@ -59,7 +61,8 @@ you.
 | Stage-2 API | FastAPI wrapper on loopback |
 | GPU memory | ~10 GB with Q8_0 weights and KV cache |
 
-All services bind to loopback only. There is no public inference endpoint.
+Currently, all services bind to loopback only. There is no public inference
+endpoint.
 
 ## Architecture
 
@@ -219,8 +222,38 @@ single-cell expression data (AnnData) + perturbation
   → downstream analysis and visualisation in Galaxy
 ```
 
+### Execution topology: local Galaxy now, Pulsar later
+
+Early development and testing will use a **local Galaxy instance** with
+Galaxy's local job runner. Pulsar is deliberately **not** part of that phase:
+on a single machine it adds a message queue, remote staging and another service
+without improving isolation or throughput.
+
+The planned production topology is different: a big public Galaxy instance
+provides the UI, histories, workflows and scheduling, while CellGemma inference
+stays on Bioarmbox. That is a distributed-execution problem, and Galaxy Pulsar
+is the natural Galaxy-native mechanism for it. In that future phase:
+
+- Bioarmbox would run a Pulsar server and a local container job manager.
+- Pulsar would most likely run in message-queue mode, connecting outbound to
+  the public Galaxy's RabbitMQ, so no inbound job port is needed on the
+  university network.
+- Galaxy would route only the CellGemma tool(s) to a dedicated GPU
+  destination; other jobs stay on the public instance.
+- Pulsar would stage AnnData inputs in and outputs out; model weights and
+  decoder assets should be pre-provisioned on the worker, not transferred per
+  job.
+
+This is **on the radar, not in the current milestone**. It requires agreement
+from the public Galaxy operators and the university, plus a data-handling and
+security review. To keep the option open, the tool wrapper should stay
+runner-agnostic: use Galaxy input/output abstractions, avoid hard-coded local
+paths, declare its container and resources, and keep model assets versioned.
+
 Planned pieces:
 
+- **Local Galaxy development harness** using the local job runner, so the tool
+  can be tested before any remote-execution work.
 - **Reproducible ARM64 + NVIDIA GPU environment** for CellGemma inference.
   The current deployment is a systemd + Python virtualenv setup; containerising
   it is a next step.
@@ -246,6 +279,12 @@ Open questions:
   whether batched/queued screening is the better model.
 - How to validate predictions against experimental data strongly enough to
   guide real wet-lab follow-up.
+- Will the public Galaxy operator allow a third-party Pulsar worker, and under
+  what security, data-protection and quota rules?
+- Which serving mode should the Galaxy tool use: a per-job container that
+  loads the model, or a job-local client for the persistent `cellgemma-api`
+  service?
+- How should GPU access be serialised if multiple Galaxy jobs arrive at once?
 
 ## Reproducing the current API
 
@@ -283,6 +322,10 @@ top up/down genes, the raw Stage-1 response text, and optionally the full
   — existing Galaxy tools and workflows for scRNA-seq.
 - [Galaxy Tool Development / IUC standards](https://galaxy-iuc-standards.readthedocs.io/en/latest/)
   — conventions for wrapping new tools.
+- [Galaxy — Connecting to a Cluster](https://docs.galaxyproject.org/en/release_25.0/admin/cluster.html)
+  — local, Pulsar, Slurm and other job runners.
+- [GTN — Running Jobs on Remote Resources with Pulsar](https://training.galaxyproject.org/training-material/topics/admin/tutorials/pulsar/tutorial.html)
+  — Pulsar architecture, RabbitMQ and remote staging.
 
 ### CellGemma
 
@@ -317,8 +360,9 @@ As of **2026-12-13**:
   predictions through Bifrost.
 - The ARM64 GPU deployment is still a systemd + virtualenv setup, not a
   container.
-- Galaxy integration has not started yet; the project proposal is the current
-  reference point.
+- Galaxy integration has not started yet; early work will use a local Galaxy
+  instance. Pulsar is deferred to the later public-Galaxy phase and is not part
+  of the current build.
 
 The deployment code and internal operations notes are kept in a private
 repository for now. Public artifacts, Galaxy tools and reproducible workflows
