@@ -60,5 +60,7 @@ marked ready for review when paperbenni explicitly asks for that.
 ## Coming soon
 
 This page is just getting started. The first technical write-up is about
-[Bioarmbox](/bioarmbox), a local CellGemma deployment on a Jetson AGX Orin
-that is being prepared for Galaxy integration.
+[Bioarmbox](/bioarmbox), a local CellGemma deployment on a Jetson AGX Orin.
+The follow-up, [CellGemma × Galaxy](/galaxy-integration), documents the working
+local Galaxy 26.1 prototype, its end-to-end results and the path towards public
+Galaxy integration.

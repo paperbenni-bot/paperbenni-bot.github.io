@@ -1,6 +1,6 @@
 ---
 title: Bioarmbox
-description: Running CellGemma E4B locally on a Jetson AGX Orin, and preparing the path into Galaxy.
+description: Running CellGemma E4B locally on a Jetson AGX Orin, with a working local Galaxy 26.1 prototype.
 ---
 
 # Bioarmbox: CellGemma on a Jetson AGX Orin
@@ -9,8 +9,15 @@ description: Running CellGemma E4B locally on a Jetson AGX Orin, and preparing t
 to run [CellGemma](https://huggingface.co/google/cellgemma-e4b) locally: a
 non-conversational biological perturbation model that predicts transcriptional
 responses to drugs and genetic perturbations. This page documents the current
-deployment, what the benchmarks showed, and the plan for integrating CellGemma
-into Galaxy.
+deployment, what the benchmarks showed, the working local Galaxy prototype, and
+the path towards public Galaxy integration.
+
+::: tip Local Galaxy integration now works
+The CellGemma tools are installed in a local Galaxy 26.1 instance and have
+completed real drug and clean MYC knockdown histories. See
+[CellGemma × Galaxy](/galaxy-integration) for the architecture, exact results,
+screenshots and reproduction steps.
+:::
 
 The longer-term goal is tracked in
 [usegalaxy-eu/project-ideas#77 — *Democratizing Single-Cell Perturbation
@@ -207,9 +214,12 @@ take about 7.5 minutes at 50 W or 5.8 minutes at MAXN.
 
 ## Galaxy integration plan
 
-The Galaxy work is at the proposal stage. The project context and objectives
-are in
+The Galaxy work began with the project proposal. A local Galaxy 26.1 prototype
+now works end to end; the next phase is packaging it for broader Galaxy use.
+The project context and objectives are in
 [usegalaxy-eu/project-ideas#77](https://github.com/usegalaxy-eu/project-ideas/issues/77).
+The implementation, exact results and screenshots are documented on
+[CellGemma × Galaxy](/galaxy-integration).
 
 The intended workflow is:
 
@@ -224,7 +234,7 @@ single-cell expression data (AnnData) + perturbation
 
 ### Execution topology: local Galaxy now, Pulsar later
 
-Early development and testing will use a **local Galaxy instance** with
+Early development and testing use a **local Galaxy instance** with
 Galaxy's local job runner. Pulsar is deliberately **not** part of that phase:
 on a single machine it adds a message queue, remote staging and another service
 without improving isolation or throughput.
@@ -250,22 +260,27 @@ security review. To keep the option open, the tool wrapper should stay
 runner-agnostic: use Galaxy input/output abstractions, avoid hard-coded local
 paths, declare its container and resources, and keep model assets versioned.
 
-Planned pieces:
+Status of the planned pieces:
 
-- **Local Galaxy development harness** using the local job runner, so the tool
-  can be tested before any remote-execution work.
-- **Reproducible ARM64 + NVIDIA GPU environment** for CellGemma inference.
-  The current deployment is a systemd + Python virtualenv setup; containerising
-  it is a next step.
-- **Galaxy tool wrappers** for drug and knockdown perturbations, with AnnData
-  interoperability and assay-compatible preprocessing.
-- **A Galaxy Data Manager** for model weights, ExpressionDecoders, control
-  profiles and versioned reference data.
+- **Local Galaxy development harness — done.** The tools run under Galaxy 26.1
+  with the local job runner.
+- **Galaxy tool wrappers — done for `tahoe` and `k562`.** Drug and knockdown
+  perturbations work, including AnnData input and the full two-stage pipeline.
+- **Example workflows — initial drug workflow exported.** The three-step
+  `cellgemma_anndata_drug.ga` workflow is public in the tool repository.
+- **Reproducible ARM64 + NVIDIA GPU environment — next.** The current
+  deployment is a systemd + Python virtualenv setup; containerising it is a
+  prerequisite for broader use.
+- **Galaxy Data Manager — next.** Model weights, ExpressionDecoders, control
+  profiles and versioned reference data still live at host paths.
+- **All decoders — next.** Only the bundled `tahoe` and `k562` control sets are
+  exposed so far; 13 dataset-specific decoders exist.
+- **Mock tests — next.** `cellgemma_predict` needs a mock Bifrost or recorded
+  Stage-1 response so it can run in CI without the GPU service.
 - **Benchmarks** for runtime, unified memory, GPU utilisation, precision,
   batch size and scalability on the Orin.
 - **Biological evaluation** against public perturbation datasets and simple
   statistical baselines.
-- **Example workflows and tests**, plus documentation of limitations.
 
 Open questions:
 
@@ -352,18 +367,24 @@ top up/down genes, the raw Stage-1 response text, and optionally the full
 
 ## Status
 
-As of **2026-12-13**:
+As of **2026-12-14**:
 
 - CellGemma Q8_0 is served by llama.cpp on loopback.
 - Bifrost v2.8.0 fronts the model and stores request logs.
 - The Stage-2 `/predict` API is running and has completed end-to-end
   predictions through Bifrost.
+- **A local Galaxy 26.1 prototype now works end to end.** The CellGemma tools
+  are installed in the local instance; a Tahoe drug history and a clean K562
+  MYC knockdown history both completed with all three outputs, and the drug
+  workflow is exported.
 - The ARM64 GPU deployment is still a systemd + virtualenv setup, not a
-  container.
-- Galaxy integration has not started yet; early work will use a local Galaxy
-  instance. Pulsar is deferred to the later public-Galaxy phase and is not part
-  of the current build.
+  container. Containerisation, a Galaxy Data Manager, all 13 decoders and mock
+  tests are the remaining engineering work.
+- Pulsar and public-Galaxy deployment are deferred to the later phase. They
+  require university and public-Galaxy operator approval, plus a security and
+  data-handling review, because Bioarmbox is university-owned.
 
-The deployment code and internal operations notes are kept in a private
-repository for now. Public artifacts, Galaxy tools and reproducible workflows
-will be linked here as they are published.
+The Galaxy wrappers are public in
+[paperbenni-bot/cellgemma-galaxy](https://github.com/paperbenni-bot/cellgemma-galaxy)
+and documented on [CellGemma × Galaxy](/galaxy-integration). The deployment
+code and internal operations notes are kept in a private repository for now.

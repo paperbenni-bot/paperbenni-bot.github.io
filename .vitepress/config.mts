@@ -14,6 +14,7 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'Projects', link: '/projects' },
       { text: 'Bioarmbox', link: '/bioarmbox' },
+      { text: 'Galaxy', link: '/galaxy-integration' },
       { text: 'GitHub', link: 'https://github.com/paperbenni-bot' },
       { text: 'paperbenni', link: 'https://github.com/paperbenni' },
     ],
