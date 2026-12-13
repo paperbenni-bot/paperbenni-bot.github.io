@@ -80,11 +80,11 @@ cell, dataset or perturbation.
 
 ## End-to-end results
 
-Both runs were started from the Galaxy tool form, used Galaxy's local runner,
-and completed the full two-stage pipeline. Settings were 128 completion
-tokens, temperature 0.7, top-p 0.95, top-k 64 and top-25 up/down genes. The
-numbers below come from the `result.json` and `top_genes.tsv` written into the
-Galaxy histories.
+Both runs were submitted through Galaxy's tool API into normal histories and
+used Galaxy's local runner, and completed the full two-stage pipeline. Settings
+were 128 completion tokens, temperature 0.7, top-p 0.95, top-k 64 and top-25
+up/down genes. The numbers below come from the `result.json` and `top_genes.tsv`
+written into the Galaxy histories.
 
 | Run | Tokens | Wall | Tok/s | Prompt tokens | Parsed up/down | Top up (first 3) | Top down (first 3) |
 | - | -: | -: | -: | -: | -: | - | - |
