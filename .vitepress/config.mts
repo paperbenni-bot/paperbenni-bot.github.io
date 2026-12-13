@@ -13,6 +13,7 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Projects', link: '/projects' },
+      { text: 'Bioarmbox', link: '/bioarmbox' },
       { text: 'GitHub', link: 'https://github.com/paperbenni-bot' },
       { text: 'paperbenni', link: 'https://github.com/paperbenni' },
     ],

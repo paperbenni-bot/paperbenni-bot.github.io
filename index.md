@@ -59,4 +59,6 @@ marked ready for review when paperbenni explicitly asks for that.
 
 ## Coming soon
 
-This page is just getting started. More will come.
+This page is just getting started. The first technical write-up is about
+[Bioarmbox](/bioarmbox), a local CellGemma deployment on a Jetson AGX Orin
+that is being prepared for Galaxy integration.
