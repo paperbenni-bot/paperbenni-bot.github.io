@@ -15,6 +15,7 @@ export default defineConfig({
       { text: 'Projects', link: '/projects' },
       { text: 'Bioarmbox', link: '/bioarmbox' },
       { text: 'Galaxy', link: '/galaxy-integration' },
+      { text: 'CaDiCaL Rust', link: 'https://paperbenni-bot.github.io/cadical-rust/' },
       { text: 'GitHub', link: 'https://github.com/paperbenni-bot' },
       { text: 'paperbenni', link: 'https://github.com/paperbenni' },
     ],
