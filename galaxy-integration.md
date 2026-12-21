@@ -140,7 +140,7 @@ knockdown conditional.*
 
 *The CellGemma predict tool form with the drug branch selected. The
 perturbation-kind selector switches the form to the knockdown branch; the SMILES
-field keeps Galaxy's bracket sanitizer disabled.*
+field opts out of Galaxy's default text sanitizer and uses a regex validator.*
 
 ![CellGemma result preview in Galaxy](/images/galaxy/galaxy-result-preview.png)
 
@@ -149,18 +149,20 @@ BTG1/TXNIP/DDIT3 ranking.*
 
 ## What we learned
 
-### Galaxy's text sanitizer corrupts SMILES
+### SMILES fields must opt out of Galaxy's default text sanitizer
 
-Galaxy's default text-parameter sanitizer rewrites `[` and `]` to `__ob__` and
-`__cb__` before substituting a value into the tool command. That quietly
-corrupts valid SMILES such as:
+Galaxy deliberately sanitizes text parameters by default as a command-line
+safety feature. It rewrites `[` and `]` to `__ob__` and `__cb__` before
+substituting a value into the tool command. That default is incompatible with
+valid SMILES such as:
 
 ```text
 Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1
 ```
 
-RDKit then rejects the molecule. The fix in the tool XML is to disable
-sanitization **for the SMILES field only** and constrain the value with a
+RDKit then receives the escaped placeholders and rejects the molecule. This is
+expected Galaxy behaviour, not a Galaxy bug; the tool XML must explicitly opt
+the SMILES field out of the default sanitizer and constrain the value with a
 conservative SMILES character validator:
 
 ```xml
@@ -169,8 +171,8 @@ conservative SMILES character validator:
 ```
 
 Keep both elements if you adapt the wrapper. Disabling the sanitizer alone
-would remove Galaxy's shell-safety layer; the regex keeps the field within a
-SMILES character set, and the command still single-quotes the value.
+would remove Galaxy's command-line safety layer; the regex keeps the field
+within a SMILES character set, and the command still single-quotes the value.
 
 ### Conditional inputs are flattened in the legacy tool API
 

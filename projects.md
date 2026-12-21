@@ -21,7 +21,8 @@ features:
     details: >-
       CellGemma tool wrappers running in a local Galaxy 26.1 instance: a drug
       workflow, a clean MYC knockdown history, end-to-end results on the Orin,
-      and the SMILES-sanitizer and conditional-API gotchas found along the way.
+      and the SMILES sanitizer opt-out and conditional-API gotchas found along
+      the way.
     link: /galaxy-integration
     linkText: Read the integration notes
   - title: Bioarmbox — CellGemma on a Jetson AGX Orin
