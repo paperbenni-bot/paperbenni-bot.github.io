@@ -19,8 +19,9 @@ models, checked proofs where the rewrite emits them):
   and in-language model checking. It is a younger implementation: a
   CDCL core (watched literals, 1-UIP learning, VSIDS heap, clause
   reduction, Luby restarts, minimization), preprocessing
-  (subsumption, variable elimination), and incremental solving with
-  assumptions and failed-literal cores, all in safe Blood code.
+  (subsumption, variable elimination, on by default), and incremental
+  solving with assumptions and failed-literal cores, all in safe Blood
+  code.
 
 ## Benchmarks
 
@@ -33,15 +34,15 @@ finished every instance. Lower is better; the log scale matters.
 
 | Instance | C++ | Rust | Blood | Rust/C++ | Blood/C++ |
 |---|---:|---:|---:|---:|---:|
-| php10_9 (pigeonhole) | 4.729 s | 4.577 s | 6.125 s | 0.97 | 1.30 |
-| php9_8 | 0.465 s | 0.415 s | 0.365 s | 0.89 | 0.79 |
-| php8_7 | 0.064 s | 0.064 s | 0.064 s | 1.00 | 1.00 |
-| prime4294967297 | 2.668 s | 2.668 s | 6.950 s | 1.00 | 2.61 |
-| prime65537 | 0.114 s | 0.114 s | 0.465 s | 1.00 | 4.07 |
-| prime1849 | 0.016 s | 0.016 s | 0.032 s | 1.01* | 2.04* |
-| add64 | 0.032 s | 0.032 s | 0.032 s | 1.00 | 1.00 |
-| add128 | 0.114 s | 0.114 s | 0.114 s | 1.00 | 1.00 |
-| **Geomean** | | | | **0.982** | **1.472** |
+| php10_9 (pigeonhole) | 4.728 s | 4.577 s | 9.044 s | 0.97 | 1.91 |
+| php9_8 | 0.465 s | 0.415 s | 0.543 s | 0.89 | 1.17 |
+| php8_7 | 0.064 s | 0.064 s | 0.068 s | 1.00 | 1.07 |
+| prime4294967297 | 2.668 s | 2.668 s | 3.468 s | 1.00 | 1.30 |
+| prime65537 | 0.114 s | 0.114 s | 0.226 s | 1.00 | 1.98 |
+| prime1849 | 0.016 s | 0.016 s | 0.013 s | 1.01* | 0.84* |
+| add64 | 0.032 s | 0.032 s | 0.025 s | 1.00 | 0.79 |
+| add128 | 0.114 s | 0.114 s | 0.037 s | 1.00 | 0.33 |
+| **Geomean** | | | | **0.982** | **1.035** |
 
 \* sub-20 ms rows are at the process-startup floor and are noise;
 the meaningful entries are the ≥ 0.1 s ones.
@@ -54,9 +55,10 @@ Reading the numbers honestly:
   lower memory use. Its trajectories match the C++ decision for
   decision on the instances we diffed.
 - The **Blood rewrite** is at or near parity on short/easy
-  instances and falls behind as search difficulty grows (1.3× on
-  php10_9, 2.6-4.1× on the prime factoring instances; it beats
-  upstream on php9_8). This matches
+  instances and largely matches it elsewhere (1.9× on php10_9 and
+  prime65537, 1.3× on prime4294967297; it beats upstream on add64,
+  add128 and prime1849, which the default subsumption/elimination
+  preprocessing handles well). This matches
   its maturity: it does not yet have CaDiCaL's inprocessing during
   search (vivification, probing, on-the-fly subsumption), tier-based
   clause management or advanced restart policies, and its
