@@ -34,15 +34,15 @@ finished every instance. Lower is better; the log scale matters.
 
 | Instance | C++ | Rust | Blood | Rust/C++ | Blood/C++ |
 |---|---:|---:|---:|---:|---:|
-| php10_9 (pigeonhole) | 4.728 s | 4.577 s | 9.044 s | 0.97 | 1.91 |
-| php9_8 | 0.465 s | 0.415 s | 0.543 s | 0.89 | 1.17 |
-| php8_7 | 0.064 s | 0.064 s | 0.068 s | 1.00 | 1.07 |
-| prime4294967297 | 2.668 s | 2.668 s | 3.468 s | 1.00 | 1.30 |
-| prime65537 | 0.114 s | 0.114 s | 0.226 s | 1.00 | 1.98 |
-| prime1849 | 0.016 s | 0.016 s | 0.013 s | 1.01* | 0.84* |
-| add64 | 0.032 s | 0.032 s | 0.025 s | 1.00 | 0.79 |
-| add128 | 0.114 s | 0.114 s | 0.037 s | 1.00 | 0.33 |
-| **Geomean** | | | | **0.982** | **1.035** |
+| php10_9 (pigeonhole) | 4.728 s | 4.577 s | 5.058 s | 0.97 | 1.07 |
+| php9_8 | 0.465 s | 0.415 s | 0.289 s | 0.89 | 0.62 |
+| php8_7 | 0.064 s | 0.064 s | 0.043 s | 1.00 | 0.68 |
+| prime4294967297 | 2.668 s | 2.668 s | 3.809 s | 1.00 | 1.43 |
+| prime65537 | 0.114 s | 0.114 s | 0.097 s | 1.00 | 0.85 |
+| prime1849 | 0.016 s | 0.016 s | 0.009 s | 1.01* | 0.58* |
+| add64 | 0.032 s | 0.032 s | 0.022 s | 1.00 | 0.69 |
+| add128 | 0.114 s | 0.114 s | 0.041 s | 1.00 | 0.36 |
+| **Geomean** | | | | **0.982** | **0.73** |
 
 \* sub-20 ms rows are at the process-startup floor and are noise;
 the meaningful entries are the ≥ 0.1 s ones.
@@ -54,16 +54,14 @@ Reading the numbers honestly:
   others; run-to-run variance is ±1-2%), and faster overall with
   lower memory use. Its trajectories match the C++ decision for
   decision on the instances we diffed.
-- The **Blood rewrite** is at or near parity on short/easy
-  instances and largely matches it elsewhere (1.9× on php10_9 and
-  prime65537, 1.3× on prime4294967297; it beats upstream on add64,
-  add128 and prime1849, which the default subsumption/elimination
-  preprocessing handles well). This matches
-  its maturity: it does not yet have CaDiCaL's inprocessing during
-  search (vivification, probing, on-the-fly subsumption), tier-based
-  clause management or advanced restart policies, and its
-  propagation is written in plain safe Blood without the low-level
-  tuning the Rust port received.
+- The **Blood rewrite** is now faster than upstream on geomean
+  (0.73×) across this subset: it wins on php9_8, php8_7, prime65537,
+  prime1849, add64 and add128, is close on php10_9 (1.07×), and is
+  still slower on prime4294967297 (1.43×). It is a compact
+  implementation without CaDiCaL's full inprocessing-during-search
+  stack, but its default preprocessing policy (two bounded
+  elimination rounds with a literal-growth guard) plus
+  blocking-literal propagation make it competitive.
 - Neither rewrite shows pathological behaviour: no one-sided
   timeouts, and memory stays comparable (Rust uses less than C++ on
   the full benchmark suite; Blood's RSS is in the same range on
