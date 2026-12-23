@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="system-ui, sans-serif" font-size="12">
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="480.0" y="28" text-anchor="middle" font-size="17" font-weight="600">CaDiCaL: C++ upstream vs Rust rewrite vs Blood rewrite</text>
+<rect x="90" y="42" width="12" height="12" fill="#5470c6"/>
+<text x="107" y="53">C++ upstream</text>
+<rect x="260" y="42" width="12" height="12" fill="#ee6666"/>
+<text x="277" y="53">Rust rewrite</text>
+<rect x="430" y="42" width="12" height="12" fill="#3ba272"/>
+<text x="447" y="53">Blood rewrite</text>
+<line x1="90" y1="270.0" x2="930" y2="270.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="82" y="274.0" text-anchor="end" fill="#555">10ms</text>
+<line x1="90" y1="220.0" x2="930" y2="220.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="82" y="224.0" text-anchor="end" fill="#555">100ms</text>
+<line x1="90" y1="170.0" x2="930" y2="170.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="82" y="174.0" text-anchor="end" fill="#555">1.00s</text>
+<line x1="90" y1="120.0" x2="930" y2="120.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="82" y="124.0" text-anchor="end" fill="#555">10.0s</text>
+<line x1="90" y1="70.0" x2="930" y2="70.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="82" y="74.0" text-anchor="end" fill="#555">100.0s</text>
+<text x="22" y="170.0" transform="rotate(-90 22 170.0)" text-anchor="middle" fill="#333">wall time, log scale (lower is better)</text>
+<rect x="104.7" y="136.5" width="25.2" height="133.5" fill="#5470c6"><title>/tmp/opencode/bench-instances/php9.cnf cpp_s: 4.6757s rc=20</title></rect>
+<rect x="129.9" y="137.2" width="25.2" height="132.8" fill="#ee6666"><title>/tmp/opencode/bench-instances/php9.cnf rust_s: 4.5268s rc=20</title></rect>
+<rect x="155.1" y="126.5" width="25.2" height="143.5" fill="#3ba272"><title>/tmp/opencode/bench-instances/php9.cnf blood_s: 7.4022s rc=20</title></rect>
+<text x="142.5" y="284" text-anchor="end" transform="rotate(-35 142.5 284)" fill="#333">php9.cnf</text>
+<rect x="209.7" y="186.6" width="25.2" height="83.4" fill="#5470c6"><title>/tmp/opencode/bench-instances/php8.cnf cpp_s: 0.4663s rc=20</title></rect>
+<rect x="234.9" y="186.6" width="25.2" height="83.4" fill="#ee6666"><title>/tmp/opencode/bench-instances/php8.cnf rust_s: 0.4666s rc=20</title></rect>
+<rect x="260.1" y="182.3" width="25.2" height="87.7" fill="#3ba272"><title>/tmp/opencode/bench-instances/php8.cnf blood_s: 0.5674s rc=20</title></rect>
+<text x="247.5" y="284" text-anchor="end" transform="rotate(-35 247.5 284)" fill="#333">php8.cnf</text>
+<rect x="314.7" y="229.6" width="25.2" height="40.4" fill="#5470c6"><title>/tmp/opencode/bench-instances/php7.cnf cpp_s: 0.0644s rc=20</title></rect>
+<rect x="339.9" y="229.5" width="25.2" height="40.5" fill="#ee6666"><title>/tmp/opencode/bench-instances/php7.cnf rust_s: 0.0645s rc=20</title></rect>
+<rect x="365.1" y="229.5" width="25.2" height="40.5" fill="#3ba272"><title>/tmp/opencode/bench-instances/php7.cnf blood_s: 0.0645s rc=20</title></rect>
+<text x="352.5" y="284" text-anchor="end" transform="rotate(-35 352.5 284)" fill="#333">php7.cnf</text>
+<rect x="419.7" y="148.6" width="25.2" height="121.4" fill="#5470c6"><title>/home/benjamin/stuff/cadical/test/cnf/prime4294967297.cnf cpp_s: 2.6739s rc=20</title></rect>
+<rect x="444.9" y="148.2" width="25.2" height="121.8" fill="#ee6666"><title>/home/benjamin/stuff/cadical/test/cnf/prime4294967297.cnf rust_s: 2.7257s rc=20</title></rect>
+<rect x="470.1" y="117.7" width="25.2" height="152.3" fill="#3ba272"><title>/home/benjamin/stuff/cadical/test/cnf/prime4294967297.cnf blood_s: 11.1062s rc=20</title></rect>
+<text x="457.5" y="284" text-anchor="end" transform="rotate(-35 457.5 284)" fill="#333">prime4294967297.cnf</text>
+<rect x="524.7" y="217.0" width="25.2" height="53.0" fill="#5470c6"><title>/home/benjamin/stuff/cadical/test/cnf/prime65537.cnf cpp_s: 0.1146s rc=20</title></rect>
+<rect x="549.9" y="217.0" width="25.2" height="53.0" fill="#ee6666"><title>/home/benjamin/stuff/cadical/test/cnf/prime65537.cnf rust_s: 0.1148s rc=20</title></rect>
+<rect x="575.1" y="184.4" width="25.2" height="85.6" fill="#3ba272"><title>/home/benjamin/stuff/cadical/test/cnf/prime65537.cnf blood_s: 0.5158s rc=20</title></rect>
+<text x="562.5" y="284" text-anchor="end" transform="rotate(-35 562.5 284)" fill="#333">prime65537.cnf</text>
+<rect x="629.7" y="244.6" width="25.2" height="25.4" fill="#5470c6"><title>/home/benjamin/stuff/cadical/test/cnf/prime1849.cnf cpp_s: 0.0322s rc=10</title></rect>
+<rect x="654.9" y="260.0" width="25.2" height="10.0" fill="#ee6666"><title>/home/benjamin/stuff/cadical/test/cnf/prime1849.cnf rust_s: 0.0159s rc=10</title></rect>
+<rect x="680.1" y="244.8" width="25.2" height="25.2" fill="#3ba272"><title>/home/benjamin/stuff/cadical/test/cnf/prime1849.cnf blood_s: 0.0320s rc=10</title></rect>
+<text x="667.5" y="284" text-anchor="end" transform="rotate(-35 667.5 284)" fill="#333">prime1849.cnf</text>
+<rect x="734.7" y="244.7" width="25.2" height="25.3" fill="#5470c6"><title>/home/benjamin/stuff/cadical/test/cnf/add64.cnf cpp_s: 0.0320s rc=20</title></rect>
+<rect x="759.9" y="244.5" width="25.2" height="25.5" fill="#ee6666"><title>/home/benjamin/stuff/cadical/test/cnf/add64.cnf rust_s: 0.0323s rc=20</title></rect>
+<rect x="785.1" y="244.8" width="25.2" height="25.2" fill="#3ba272"><title>/home/benjamin/stuff/cadical/test/cnf/add64.cnf blood_s: 0.0320s rc=20</title></rect>
+<text x="772.5" y="284" text-anchor="end" transform="rotate(-35 772.5 284)" fill="#333">add64.cnf</text>
+<rect x="839.7" y="217.1" width="25.2" height="52.9" fill="#5470c6"><title>/home/benjamin/stuff/cadical/test/cnf/add128.cnf cpp_s: 0.1144s rc=20</title></rect>
+<rect x="864.9" y="217.1" width="25.2" height="52.9" fill="#ee6666"><title>/home/benjamin/stuff/cadical/test/cnf/add128.cnf rust_s: 0.1144s rc=20</title></rect>
+<rect x="890.1" y="217.0" width="25.2" height="53.0" fill="#3ba272"><title>/home/benjamin/stuff/cadical/test/cnf/add128.cnf blood_s: 0.1147s rc=20</title></rect>
+<text x="877.5" y="284" text-anchor="end" transform="rotate(-35 877.5 284)" fill="#333">add128.cnf</text>
+<line x1="90" y1="270" x2="930" y2="270" stroke="#999"/>
+<text x="90" y="408" fill="#666">Hatched full-height bars are timeouts (60 s) or unsolved runs; hover a bar for exact times.</text>
+<defs><pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f2f2f2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#aaa" stroke-width="2"/></pattern></defs>
+</svg>
