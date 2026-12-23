@@ -1,9 +1,9 @@
 instance,family,cpp_s,rust_s,blood_s,cpp_rc,rust_rc,blood_rc
-/tmp/opencode/bench-instances/php9.cnf,pigeonhole,4.675666,4.526842,7.402219,20,20,20
-/tmp/opencode/bench-instances/php8.cnf,pigeonhole,0.466275,0.466570,0.567409,20,20,20
-/tmp/opencode/bench-instances/php7.cnf,pigeonhole,0.064397,0.064542,0.064498,20,20,20
-/home/benjamin/stuff/cadical/test/cnf/prime4294967297.cnf,testcnf,2.673863,2.725727,11.106163,20,20,20
-/home/benjamin/stuff/cadical/test/cnf/prime65537.cnf,testcnf,0.114609,0.114834,0.515756,20,20,20
-/home/benjamin/stuff/cadical/test/cnf/prime1849.cnf,testcnf,0.032166,0.015885,0.031951,10,10,10
-/home/benjamin/stuff/cadical/test/cnf/add64.cnf,testcnf,0.032045,0.032310,0.031985,20,20,20
-/home/benjamin/stuff/cadical/test/cnf/add128.cnf,testcnf,0.114370,0.114449,0.114680,20,20,20
+php9,php,4.728484,4.576849,6.124767,20,20,20
+php8,php,0.464563,0.414559,0.364534,20,20,20
+php7,php,0.063794,0.063784,0.063803,20,20,20
+prime4294967297,prime,2.668272,2.668410,6.950236,20,20,20
+prime65537,prime,0.114228,0.113952,0.464651,20,20,20
+prime1849,prime,0.015547,0.015617,0.031674,10,10,10
+add64,add,0.031728,0.031719,0.031739,20,20,20
+add128,add,0.113838,0.114172,0.114121,20,20,20
