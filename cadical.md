@@ -34,15 +34,15 @@ finished every instance. Lower is better; the log scale matters.
 
 | Instance | C++ | Rust | Blood | Rust/C++ | Blood/C++ |
 |---|---:|---:|---:|---:|---:|
-| php10_9 (pigeonhole) | 4.728 s | 4.577 s | 5.058 s | 0.97 | 1.07 |
-| php9_8 | 0.465 s | 0.415 s | 0.289 s | 0.89 | 0.62 |
-| php8_7 | 0.064 s | 0.064 s | 0.043 s | 1.00 | 0.68 |
-| prime4294967297 | 2.668 s | 2.668 s | 3.809 s | 1.00 | 1.43 |
-| prime65537 | 0.114 s | 0.114 s | 0.097 s | 1.00 | 0.85 |
+| php10_9 (pigeonhole) | 4.728 s | 4.577 s | 5.008 s | 0.97 | 1.06 |
+| php9_8 | 0.465 s | 0.415 s | 0.282 s | 0.89 | 0.61 |
+| php8_7 | 0.064 s | 0.064 s | 0.044 s | 1.00 | 0.69 |
+| prime4294967297 | 2.668 s | 2.668 s | 3.710 s | 1.00 | 1.39 |
+| prime65537 | 0.114 s | 0.114 s | 0.092 s | 1.00 | 0.81 |
 | prime1849 | 0.016 s | 0.016 s | 0.009 s | 1.01* | 0.58* |
 | add64 | 0.032 s | 0.032 s | 0.022 s | 1.00 | 0.69 |
-| add128 | 0.114 s | 0.114 s | 0.041 s | 1.00 | 0.36 |
-| **Geomean** | | | | **0.982** | **0.73** |
+| add128 | 0.114 s | 0.114 s | 0.037 s | 1.00 | 0.33 |
+| **Geomean** | | | | **0.982** | **0.71** |
 
 \* sub-20 ms rows are at the process-startup floor and are noise;
 the meaningful entries are the ≥ 0.1 s ones.
