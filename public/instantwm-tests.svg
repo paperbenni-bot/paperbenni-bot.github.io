@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" font-family="system-ui, sans-serif" font-size="12">
+<rect width="960" height="400" fill="#ffffff"/>
+<text x="480.0" y="28" text-anchor="middle" font-size="17" font-weight="600">instantWM Blood: test-suite wall time</text>
+<text x="480.0" y="46" text-anchor="middle" fill="#666" font-size="11">whole suite per invocation, lower is better · 590/735 tests (5fc9a04, Blood 0.0.19) vs 779/1112 tests (bf6adb3, Blood 0.0.22)</text>
+<rect x="215" y="58" width="12" height="12" fill="#a7b0ba"/><text x="233" y="69">Previous (5fc9a04, 2026-12-23, load 2-7)</text>
+<rect x="520" y="58" width="12" height="12" fill="#3ba272"/><text x="538" y="69">Current (bf6adb3, 2026-12-24, load 11-20)</text>
+<line x1="86" y1="300.0" x2="920" y2="300.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="78" y="304.0" text-anchor="end" fill="#555">0s</text>
+<line x1="86" y1="270.3" x2="920" y2="270.3" stroke="#e5e5e5" stroke-width="1"/>
+<text x="78" y="274.3" text-anchor="end" fill="#555">20s</text>
+<line x1="86" y1="240.6" x2="920" y2="240.6" stroke="#e5e5e5" stroke-width="1"/>
+<text x="78" y="244.6" text-anchor="end" fill="#555">40s</text>
+<line x1="86" y1="210.9" x2="920" y2="210.9" stroke="#e5e5e5" stroke-width="1"/>
+<text x="78" y="214.9" text-anchor="end" fill="#555">60s</text>
+<line x1="86" y1="181.1" x2="920" y2="181.1" stroke="#e5e5e5" stroke-width="1"/>
+<text x="78" y="185.1" text-anchor="end" fill="#555">80s</text>
+<line x1="86" y1="151.4" x2="920" y2="151.4" stroke="#e5e5e5" stroke-width="1"/>
+<text x="78" y="155.4" text-anchor="end" fill="#555">100s</text>
+<line x1="86" y1="121.7" x2="920" y2="121.7" stroke="#e5e5e5" stroke-width="1"/>
+<text x="78" y="125.7" text-anchor="end" fill="#555">120s</text>
+<line x1="86" y1="92.0" x2="920" y2="92.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="78" y="96.0" text-anchor="end" fill="#555">140s</text>
+<text x="22" y="196.0" transform="rotate(-90 22 196.0)" text-anchor="middle" fill="#333">wall time (s)</text>
+<rect x="211.5" y="203.2" width="74" height="96.8" rx="2" fill="#a7b0ba"><title>previous: 65.15 s, 590 tests passed</title></rect>
+<text x="248.5" y="197.2" text-anchor="middle" font-size="11" fill="#222">65.2 s</text>
+<text x="248.5" y="183.2" text-anchor="middle" font-size="10" fill="#666">590 tests</text>
+<rect x="303.5" y="108.9" width="74" height="191.1" rx="2" fill="#3ba272"><title>current: 128.6 s, 779 tests passed</title></rect>
+<text x="340.5" y="102.9" text-anchor="middle" font-size="11" fill="#222">128.6 s</text>
+<text x="340.5" y="88.9" text-anchor="middle" font-size="10" fill="#666">779 tests</text>
+<text x="294.5" y="322" text-anchor="middle" font-size="12" fill="#222">VM engine (blood test --engine vm)</text>
+<rect x="628.5" y="258.8" width="74" height="41.2" rx="2" fill="#a7b0ba"><title>previous: 27.7 s, 735 tests passed</title></rect>
+<text x="665.5" y="252.8" text-anchor="middle" font-size="11" fill="#222">27.7 s</text>
+<text x="665.5" y="238.8" text-anchor="middle" font-size="10" fill="#666">735 tests</text>
+<rect x="720.5" y="223.0" width="74" height="77.0" rx="2" fill="#3ba272"><title>current: 51.8 s, 1112 tests passed</title></rect>
+<text x="757.5" y="217.0" text-anchor="middle" font-size="11" fill="#222">51.8 s</text>
+<text x="757.5" y="203.0" text-anchor="middle" font-size="10" fill="#666">1112 tests</text>
+<text x="711.5" y="322" text-anchor="middle" font-size="12" fill="#222">Native release under Xvfb</text>
+<text x="86" y="388" font-size="10" fill="#888">Both Blood runs: clean git-archive snapshot, warmed store, two runs; native runs under xvfb-run. The 2026-12-24 run shared the machine with agent rigs (load 11-20), so it is an upper bound.</text>
+</svg>
