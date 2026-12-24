@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="system-ui, sans-serif" font-size="12">
 <rect width="960" height="420" fill="#ffffff"/>
-<text x="480.0" y="28" text-anchor="middle" font-size="17" font-weight="600">CaDiCaL: C++ upstream vs Rust rewrite vs Blood rewrite</text>
+<text x="480.0" y="28" text-anchor="middle" font-size="17" font-weight="600">CaDiCaL: C++ vs Rust vs Blood</text>
 <rect x="90" y="42" width="12" height="12" fill="#5470c6"/>
 <text x="107" y="53">C++ upstream</text>
 <rect x="260" y="42" width="12" height="12" fill="#ee6666"/>
@@ -8,47 +8,45 @@
 <rect x="430" y="42" width="12" height="12" fill="#3ba272"/>
 <text x="447" y="53">Blood rewrite</text>
 <line x1="90" y1="270.0" x2="930" y2="270.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="82" y="274.0" text-anchor="end" fill="#555">1ms</text>
-<line x1="90" y1="220.0" x2="930" y2="220.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="82" y="224.0" text-anchor="end" fill="#555">10ms</text>
-<line x1="90" y1="170.0" x2="930" y2="170.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="82" y="174.0" text-anchor="end" fill="#555">100ms</text>
-<line x1="90" y1="120.0" x2="930" y2="120.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="82" y="124.0" text-anchor="end" fill="#555">1.00s</text>
+<text x="82" y="274.0" text-anchor="end" fill="#555">10ms</text>
+<line x1="90" y1="203.3" x2="930" y2="203.3" stroke="#e5e5e5" stroke-width="1"/>
+<text x="82" y="207.3" text-anchor="end" fill="#555">100ms</text>
+<line x1="90" y1="136.7" x2="930" y2="136.7" stroke="#e5e5e5" stroke-width="1"/>
+<text x="82" y="140.7" text-anchor="end" fill="#555">1.00s</text>
 <line x1="90" y1="70.0" x2="930" y2="70.0" stroke="#e5e5e5" stroke-width="1"/>
 <text x="82" y="74.0" text-anchor="end" fill="#555">10.0s</text>
 <text x="22" y="170.0" transform="rotate(-90 22 170.0)" text-anchor="middle" fill="#333">wall time, log scale (lower is better)</text>
-<rect x="104.7" y="86.3" width="25.2" height="183.7" fill="#5470c6"><title>php9 cpp_s: 4.7285s rc=20</title></rect>
-<rect x="129.9" y="87.0" width="25.2" height="183.0" fill="#ee6666"><title>php9 rust_s: 4.5768s rc=20</title></rect>
-<rect x="155.1" y="89.8" width="25.2" height="180.2" fill="#3ba272"><title>php9 blood_s: 4.0190s rc=20</title></rect>
+<rect x="104.7" y="91.7" width="25.2" height="178.3" fill="#5470c6"><title>php9 cpp_s: 4.7285s rc=20</title></rect>
+<rect x="129.9" y="92.6" width="25.2" height="177.4" fill="#ee6666"><title>php9 rust_s: 4.5768s rc=20</title></rect>
+<rect x="155.1" y="131.9" width="25.2" height="138.1" fill="#3ba272"><title>php9 blood_s: 1.1810s rc=20</title></rect>
 <text x="142.5" y="284" text-anchor="end" transform="rotate(-35 142.5 284)" fill="#333">php9</text>
-<rect x="209.7" y="136.6" width="25.2" height="133.4" fill="#5470c6"><title>php8 cpp_s: 0.4646s rc=20</title></rect>
-<rect x="234.9" y="139.1" width="25.2" height="130.9" fill="#ee6666"><title>php8 rust_s: 0.4146s rc=20</title></rect>
-<rect x="260.1" y="147.4" width="25.2" height="122.6" fill="#3ba272"><title>php8 blood_s: 0.2830s rc=20</title></rect>
+<rect x="209.7" y="158.9" width="25.2" height="111.1" fill="#5470c6"><title>php8 cpp_s: 0.4646s rc=20</title></rect>
+<rect x="234.9" y="162.2" width="25.2" height="107.8" fill="#ee6666"><title>php8 rust_s: 0.4146s rc=20</title></rect>
+<rect x="260.1" y="167.6" width="25.2" height="102.4" fill="#3ba272"><title>php8 blood_s: 0.3440s rc=20</title></rect>
 <text x="247.5" y="284" text-anchor="end" transform="rotate(-35 247.5 284)" fill="#333">php8</text>
-<rect x="314.7" y="179.8" width="25.2" height="90.2" fill="#5470c6"><title>php7 cpp_s: 0.0638s rc=20</title></rect>
-<rect x="339.9" y="179.8" width="25.2" height="90.2" fill="#ee6666"><title>php7 rust_s: 0.0638s rc=20</title></rect>
-<rect x="365.1" y="188.3" width="25.2" height="81.7" fill="#3ba272"><title>php7 blood_s: 0.0430s rc=20</title></rect>
+<rect x="314.7" y="216.3" width="25.2" height="53.7" fill="#5470c6"><title>php7 cpp_s: 0.0638s rc=20</title></rect>
+<rect x="339.9" y="216.4" width="25.2" height="53.6" fill="#ee6666"><title>php7 rust_s: 0.0638s rc=20</title></rect>
+<rect x="365.1" y="226.5" width="25.2" height="43.5" fill="#3ba272"><title>php7 blood_s: 0.0450s rc=20</title></rect>
 <text x="352.5" y="284" text-anchor="end" transform="rotate(-35 352.5 284)" fill="#333">php7</text>
-<rect x="419.7" y="98.7" width="25.2" height="171.3" fill="#5470c6"><title>prime4294967297 cpp_s: 2.6683s rc=20</title></rect>
-<rect x="444.9" y="98.7" width="25.2" height="171.3" fill="#ee6666"><title>prime4294967297 rust_s: 2.6684s rc=20</title></rect>
-<rect x="470.1" y="92.5" width="25.2" height="177.5" fill="#3ba272"><title>prime4294967297 blood_s: 3.5560s rc=20</title></rect>
+<rect x="419.7" y="108.3" width="25.2" height="161.7" fill="#5470c6"><title>prime4294967297 cpp_s: 2.6683s rc=20</title></rect>
+<rect x="444.9" y="108.2" width="25.2" height="161.8" fill="#ee6666"><title>prime4294967297 rust_s: 2.6684s rc=20</title></rect>
+<rect x="470.1" y="100.2" width="25.2" height="169.8" fill="#3ba272"><title>prime4294967297 blood_s: 3.5250s rc=20</title></rect>
 <text x="457.5" y="284" text-anchor="end" transform="rotate(-35 457.5 284)" fill="#333">prime4294967297</text>
-<rect x="524.7" y="167.1" width="25.2" height="102.9" fill="#5470c6"><title>prime65537 cpp_s: 0.1142s rc=20</title></rect>
-<rect x="549.9" y="167.2" width="25.2" height="102.8" fill="#ee6666"><title>prime65537 rust_s: 0.1140s rc=20</title></rect>
-<rect x="575.1" y="170.9" width="25.2" height="99.1" fill="#3ba272"><title>prime65537 blood_s: 0.0960s rc=20</title></rect>
+<rect x="524.7" y="199.5" width="25.2" height="70.5" fill="#5470c6"><title>prime65537 cpp_s: 0.1142s rc=20</title></rect>
+<rect x="549.9" y="199.6" width="25.2" height="70.4" fill="#ee6666"><title>prime65537 rust_s: 0.1140s rc=20</title></rect>
+<rect x="575.1" y="204.8" width="25.2" height="65.2" fill="#3ba272"><title>prime65537 blood_s: 0.0950s rc=20</title></rect>
 <text x="562.5" y="284" text-anchor="end" transform="rotate(-35 562.5 284)" fill="#333">prime65537</text>
-<rect x="629.7" y="210.4" width="25.2" height="59.6" fill="#5470c6"><title>prime1849 cpp_s: 0.0155s rc=10</title></rect>
-<rect x="654.9" y="210.3" width="25.2" height="59.7" fill="#ee6666"><title>prime1849 rust_s: 0.0156s rc=10</title></rect>
-<rect x="680.1" y="222.3" width="25.2" height="47.7" fill="#3ba272"><title>prime1849 blood_s: 0.0090s rc=10</title></rect>
+<rect x="629.7" y="257.2" width="25.2" height="12.8" fill="#5470c6"><title>prime1849 cpp_s: 0.0155s rc=10</title></rect>
+<rect x="654.9" y="257.1" width="25.2" height="12.9" fill="#ee6666"><title>prime1849 rust_s: 0.0156s rc=10</title></rect>
+<rect x="680.1" y="267.2" width="25.2" height="2.8" fill="#3ba272"><title>prime1849 blood_s: 0.0110s rc=10</title></rect>
 <text x="667.5" y="284" text-anchor="end" transform="rotate(-35 667.5 284)" fill="#333">prime1849</text>
-<rect x="734.7" y="194.9" width="25.2" height="75.1" fill="#5470c6"><title>add64 cpp_s: 0.0317s rc=20</title></rect>
-<rect x="759.9" y="194.9" width="25.2" height="75.1" fill="#ee6666"><title>add64 rust_s: 0.0317s rc=20</title></rect>
-<rect x="785.1" y="201.9" width="25.2" height="68.1" fill="#3ba272"><title>add64 blood_s: 0.0230s rc=20</title></rect>
+<rect x="734.7" y="236.6" width="25.2" height="33.4" fill="#5470c6"><title>add64 cpp_s: 0.0317s rc=20</title></rect>
+<rect x="759.9" y="236.6" width="25.2" height="33.4" fill="#ee6666"><title>add64 rust_s: 0.0317s rc=20</title></rect>
+<rect x="785.1" y="244.7" width="25.2" height="25.3" fill="#3ba272"><title>add64 blood_s: 0.0240s rc=20</title></rect>
 <text x="772.5" y="284" text-anchor="end" transform="rotate(-35 772.5 284)" fill="#333">add64</text>
-<rect x="839.7" y="167.2" width="25.2" height="102.8" fill="#5470c6"><title>add128 cpp_s: 0.1138s rc=20</title></rect>
-<rect x="864.9" y="167.1" width="25.2" height="102.9" fill="#ee6666"><title>add128 rust_s: 0.1142s rc=20</title></rect>
-<rect x="890.1" y="191.0" width="25.2" height="79.0" fill="#3ba272"><title>add128 blood_s: 0.0380s rc=20</title></rect>
+<rect x="839.7" y="199.6" width="25.2" height="70.4" fill="#5470c6"><title>add128 cpp_s: 0.1138s rc=20</title></rect>
+<rect x="864.9" y="199.5" width="25.2" height="70.5" fill="#ee6666"><title>add128 rust_s: 0.1142s rc=20</title></rect>
+<rect x="890.1" y="229.9" width="25.2" height="40.1" fill="#3ba272"><title>add128 blood_s: 0.0400s rc=20</title></rect>
 <text x="877.5" y="284" text-anchor="end" transform="rotate(-35 877.5 284)" fill="#333">add128</text>
 <line x1="90" y1="270" x2="930" y2="270" stroke="#999"/>
 <text x="90" y="408" fill="#666">Hatched full-height bars are timeouts (60 s) or unsolved runs; hover a bar for exact times.</text>
