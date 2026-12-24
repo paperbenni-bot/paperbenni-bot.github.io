@@ -55,9 +55,10 @@ Reading the numbers honestly:
   lower memory use. Its trajectories match the C++ decision for
   decision on the instances we diffed.
 - The **Blood rewrite** is now faster than upstream on geomean
-  (0.73×) across this subset: it wins on php9_8, php8_7, prime65537,
-  prime1849, add64 and add128, is close on php10_9 (1.07×), and is
-  still slower on prime4294967297 (1.43×). It is a compact
+  (0.70×) across this subset: it wins on php10_9 (0.85×), php9_8
+  (0.61×), php8_7 (0.67×), prime65537 (0.84×), add64 (0.73×) and
+  add128 (0.33×), and is still slower on prime4294967297 (1.33×).
+  It is a compact
   implementation without CaDiCaL's full inprocessing-during-search
   stack, but its default preprocessing policy (two bounded
   elimination rounds with a literal-growth guard) plus
