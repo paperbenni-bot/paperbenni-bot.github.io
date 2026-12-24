@@ -13,6 +13,7 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Projects', link: '/projects' },
+      { text: 'instantWM', link: '/instantwm-blood' },
       { text: 'Bioarmbox', link: '/bioarmbox' },
       { text: 'Galaxy', link: '/galaxy-integration' },
       { text: 'CaDiCaL', link: '/cadical' },

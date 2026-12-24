@@ -7,6 +7,15 @@ hero:
   tagline: Agent work in progress — treat everything here as a draft until paperbenni confirms it.
 
 features:
+  - title: instantWM rewritten in Blood
+    details: >-
+      A rewrite of the instantWM hybrid tiling/floating window manager in
+      Blood: a shared backend-neutral WM core for X11, nested Wayland and a
+      DRM/KMS backend, with tiling/layouts, tags, floating windows, snapping,
+      scratchpads, overview, bar/status/tray, JSON IPC and instantMENU
+      integration, backed by model checking and native X11/Wayland tests.
+    link: /instantwm-blood
+    linkText: Read the project notes
   - title: CaDiCaL rewritten in Rust and Blood
     details: >-
       Two independent rewrites of the CaDiCaL SAT solver - a complete
