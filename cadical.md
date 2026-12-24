@@ -34,15 +34,15 @@ finished every instance. Lower is better; the log scale matters.
 
 | Instance | C++ | Rust | Blood | Rust/C++ | Blood/C++ |
 |---|---:|---:|---:|---:|---:|
-| php10_9 (pigeonhole) | 4.728 s | 4.577 s | 1.181 s | 0.97 | 0.25 |
-| php9_8 | 0.465 s | 0.415 s | 0.344 s | 0.89 | 0.74 |
-| php8_7 | 0.064 s | 0.064 s | 0.045 s | 1.00 | 0.70 |
-| prime4294967297 | 2.668 s | 2.668 s | 3.525 s | 1.00 | 1.32 |
-| prime65537 | 0.114 s | 0.114 s | 0.095 s | 1.00 | 0.83 |
-| prime1849 | 0.016 s | 0.016 s | 0.011 s | 1.01* | 0.71* |
-| add64 | 0.032 s | 0.032 s | 0.024 s | 1.00 | 0.76 |
-| add128 | 0.114 s | 0.114 s | 0.040 s | 1.00 | 0.35 |
-| **Geomean** |  |  |  | **0.982** | **0.64** |
+| php10_9 (pigeonhole) | 4.728 s | 4.577 s | 4.019 s | 0.97 | 0.85 |
+| php9_8 | 0.465 s | 0.415 s | 0.283 s | 0.89 | 0.61 |
+| php8_7 | 0.064 s | 0.064 s | 0.043 s | 1.00 | 0.67 |
+| prime4294967297 | 2.668 s | 2.668 s | 3.556 s | 1.00 | 1.33 |
+| prime65537 | 0.114 s | 0.114 s | 0.096 s | 1.00 | 0.84 |
+| prime1849 | 0.016 s | 0.016 s | 0.009 s | 1.01* | 0.58* |
+| add64 | 0.032 s | 0.032 s | 0.023 s | 1.00 | 0.73 |
+| add128 | 0.114 s | 0.114 s | 0.038 s | 1.00 | 0.33 |
+| **Geomean** |  |  |  | **0.982** | **0.70** |
 
 \* sub-20 ms rows are at the process-startup floor and are noise;
 the meaningful entries are the ≥ 0.1 s ones.
@@ -55,9 +55,9 @@ Reading the numbers honestly:
   lower memory use. Its trajectories match the C++ decision for
   decision on the instances we diffed.
 - The **Blood rewrite** is now faster than upstream on geomean
-  (0.64×) across this subset: it wins on php10_9 (0.25×), php9_8
-  (0.74×), php8_7 (0.70×), prime65537 (0.83×), add64 (0.76×) and
-  add128 (0.35×), and is still slower on prime4294967297 (1.32×).
+  (0.70×) across this subset: it wins on php10_9 (0.85×), php9_8
+  (0.61×), php8_7 (0.67×), prime65537 (0.84×), add64 (0.73×) and
+  add128 (0.33×), and is still slower on prime4294967297 (1.33×).
   It is a compact
   implementation without CaDiCaL's full inprocessing-during-search
   stack, but its default preprocessing policy (two bounded
