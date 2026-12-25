@@ -39,39 +39,39 @@ VM engine without a display.
 
 ## Benchmarks
 
-Re-measured 2026-12-24 on a clean snapshot of `bf6adb3` with Blood 0.0.22
-(73,839 `.blood` lines, 1124 picked tests). The Rust build numbers are the
+Re-measured 2026-12-25 on a clean snapshot of `d717177` with Blood 0.0.22
+(108,133 `.blood` lines, 1489 picked tests). The Rust build numbers are the
 unchanged 2026-12-23 run of `dc30735`. Both projects were built from
 `git archive HEAD` snapshots on the same class of machine (32-vCPU
-AMD EPYC-Rome, 62 GiB, Ubuntu 24.04, clang 19.1.1). The Blood run shared the
-machine with concurrent agent test rigs (load average 11-27), so its timings
-are an upper bound; treat differences under ~20 % as noise.
+AMD EPYC-Rome, 62 GiB, Ubuntu 24.04, clang 19.1.1). Load average during the
+run was 3.3-7.0 (shared machine, lower than the previous 11-27 run); treat
+differences under ~20 % as noise.
 
 ![Grouped bars: Rust vs Blood build times per scenario](/instantwm-benchmarks.svg)
 
 | Scenario | Blood | Rust | Rust / Blood |
 |---|---:|---:|---:|
-| Cold build, debug | 12.9 s | 80.8 s | 6.3x |
-| Cold build, release | 13.7 s | 318.3 s | 23x |
-| Warm build, one file touched | 2.3 s | 8.6 s | 3.7x |
-| Warm build, one file touched, release | 2.8 s | 276.3 s | 100x |
-| No-op rebuild | 2.4 s | 0.2 s | 0.08x |
-| No-op rebuild, release | 2.2 s | 0.2 s | 0.09x |
+| Cold build, debug | 13.5 s | 80.8 s | 6.0x |
+| Cold build, release | 14.6 s | 318.3 s | 22x |
+| Warm build, one file touched | 2.5 s | 8.6 s | 3.5x |
+| Warm build, one file touched, release | 2.9 s | 276.3 s | 94x |
+| No-op rebuild | 2.5 s | 0.2 s | 0.08x |
+| No-op rebuild, release | 2.5 s | 0.2 s | 0.08x |
 
 The no-op rows are the one place Rust wins: `blood build` re-links even when
-nothing changed (floor ~2.2-2.4 s), while cargo's is ~0.2 s.
+nothing changed (floor ~2.5 s), while cargo's is ~0.2 s.
 
 ### Test suite
 
 ![Grouped bars: Blood test suite wall time, previous vs current](/instantwm-tests.svg)
 
-| Lane | Previous (0.0.19, 590/735 tests) | Current (0.0.22, 779/1112 tests) |
+| Lane | Previous (0.0.19, 590/735 tests) | Current (0.0.22, 975/1477 tests) |
 |---|---:|---:|
-| `blood test --engine vm` | 65.2 s | 128.6 s (1124 picked, 345 refused) |
-| `blood test --release --engine native` (Xvfb) | 27.7 s | 51.8 s (1124 picked, 12 refused) |
+| `blood test --engine vm` | 65.2 s | 183.7 s (1489 picked, 514 refused) |
+| `blood test --release --engine native` (Xvfb) | 27.7 s | 91.2 s (1489 picked, 12 refused) |
 
-Wall time grew 1.97x for VM (110 → 165 ms per executed test) and 1.87x for
-native (37.7 → 46.6 ms per executed test); the rest is the larger suite. The
+Wall time grew 1.43x for VM (165 → 188 ms per executed test) and 1.76x for
+native (46.6 → 61.8 ms per executed test); the rest is the larger suite. The
 full native suite exits with status 2 because 12 VM-only tests are refused;
 0 tests fail. Details and reproducibility commands live in the repository's
 `README.md` and `docs/ITERATION.md`.
